@@ -1,0 +1,105 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam backgroundColor white
+
+enum Estado {
+  DISPONIBLE
+  RESERVADO
+  PAGADO
+  CANCELADO
+}
+
+abstract class ServicioAdicional {
+  + calcularSubtotal(cantidad: int): float
+  + controlDeStock(cantidad: int): bool
+  + agregarStock(cantidad: int): void
+  + eliminarStock(cantidad: int): void
+}
+
+class Botin {
+  - id: int
+  - precio: float
+  - stock: int
+}
+
+class Pechera {
+  - id: int
+  - precio: float
+  - stock: int
+  - color: string
+}
+
+class BloqueHorario {
+  - dia: string
+  - horaInicio: string
+  - horaFin: string
+}
+
+class CanchaFutbol {
+  - id: int
+  - predio: Predio*
+  - precioBase: float
+  - precioLuces: float
+  - conLuces: bool
+  - estado: Estado
+  + calcularPrecio(): float
+  + cambiarEstado(nuevoEstado: Estado): void
+  + estaDisponible(): bool
+  + actualizarPrecioBase(nuevoPrecio: float): void
+  + actualizarPrecioLuces(nuevoPrecio: float): void
+}
+
+class Predio {
+  - id: int
+  - nombre: string
+  - direccion: string
+  - telefono: string
+  - botines: list<Botin>
+  - pecheras: list<Pechera>
+  + obtenerCanchasDisponibles(canchas: list): list
+  + calcularPrecioCancha(cancha: CanchaFutbol*): float
+  + cambiarEstadoCancha(cancha: CanchaFutbol*, nuevoEstado: Estado): void
+  + agregarBotin(botin: Botin): void
+  + agregarPechera(pechera: Pechera): void
+  + agregarStockBotines(id: int, cantidad: int): void
+  + sacarStockBotines(id: int, cantidad: int): void
+  + agregarStockPecheras(id: int, cantidad: int): void
+  + sacarStockPecheras(id: int, cantidad: int): void
+  + calcularSubPrecio(botinesSelec: list, pecherasSelec: list): float
+}
+
+class Reserva {
+  - codigoReserva: int
+  - precio: float
+  - estado: Estado
+  + reservarCancha(): bool
+  + calcularTotal(botinesSelec: list, pecherasSelec: list): float
+  + pagar(): void
+  + cancelar(): void
+}
+
+class Usuario {
+  - id: int
+  - nombre: string
+  - telefono: string
+  - reservas: list<Reserva>
+  + realizarReserva(reserva: Reserva): void
+  + cancelarReserva(codigoReserva: int): void
+  + verMisReservas(): void
+}
+
+ServicioAdicional <|-- Botin
+ServicioAdicional <|-- Pechera
+Predio "1" *-- "0..*" Botin
+Predio "1" *-- "0..*" Pechera
+CanchaFutbol "0..*" --> "1" Predio
+Reserva "1" *-- "1" BloqueHorario
+Reserva "1" --> "1" Predio
+Reserva "1" --> "1" CanchaFutbol
+Reserva ..> Estado
+CanchaFutbol ..> Estado
+Usuario "1" --> "0..*" Reserva
+
+@enduml

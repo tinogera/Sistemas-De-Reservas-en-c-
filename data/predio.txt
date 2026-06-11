@@ -1,0 +1,3 @@
+1;El Potrero;Av. Siempreviva 742;11-5555-1234
+2;La Bombonerita;Calle Falsa 123;11-5555-5678
+3;Don Balon;Av. Rivadavia 4500;11-5555-9012
